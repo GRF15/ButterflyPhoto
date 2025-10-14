@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- scroll-smooth habilita el desplazamiento suave nativo del navegador para anclas (#) -->
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- =================================================================
+         SEO (Search Engine Optimization) Meta Tags
+         ================================================================= -->
+    <title>Photo Folio | Professional Photographer Portfolio</title>
+    <meta name="description" content="Sleek, single-page portfolio for a professional photographer, showcasing stunning wedding, portrait, and event photography. Explore the gallery and get in touch." />
+    <meta name="keywords" content="photographer portfolio, photography, wedding photographer, portrait photography, event photography, professional photographer" />
+    
+    <!-- =================================================================
+         Open Graph / Facebook Meta Tags (para compartir en redes sociales)
+         ================================================================= -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://your-portfolio-url.com/" />
+    <meta property="og:title" content="Photo Folio | Professional Photographer Portfolio" />
+    <meta property="og:description" content="A sleek, single-page portfolio for a professional photographer, featuring a 3D carousel, a lazy-loading gallery, and smooth animations." />
+    <meta property="og:image" content="https://picsum.photos/id/1018/1200/630" /> <!-- Imagen de previsualización recomendada 1200x630px -->
+
+    <!-- =================================================================
+         Twitter Card Meta Tags
+         ================================================================= -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://your-portfolio-url.com/" />
+    <meta property="twitter:title" content="Photo Folio | Professional Photographer Portfolio" />
+    <meta property="twitter:description" content="A sleek, single-page portfolio for a professional photographer, featuring a 3D carousel, a lazy-loading gallery, and smooth animations." />
+    <meta property="twitter:image" content="https://picsum.photos/id/1018/1200/630" />
+
+    <!-- =================================================================
+         Google Fonts Import
+         ================================================================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- =================================================================
+         Tailwind CSS via CDN y Configuración en línea
+         ================================================================= -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configuración personalizada para el tema de Tailwind CSS.
+        // Esto permite extender el tema por defecto con colores, fuentes, espaciados, etc.
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#345995',
+                        secondary: '#EAC435',
+                        accent: '#B89410',
+                        'background-dark': '#1A1A1A',
+                        'background-light': '#FFFFFF',
+                        'text-dark': '#FFFFFF',
+                        'text-light': '#333333',
+                        'text-subtle': '#AAAAAA',
+                        neutral: '#F0F0F0',
+                        'btn-primary': '#4A00FF',
+                        'btn-primary-hover': '#6B2BFF'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'], // Define 'Inter' como la fuente por defecto.
+                    },
+                    fontSize: {
+                        'h1': ['3.5rem', { lineHeight: '1.2', fontWeight: '700' }],
+                        'h2': ['2.5rem', { lineHeight: '1.3', fontWeight: '600' }],
+                        'h3': ['1.8rem', { lineHeight: '1.4', fontWeight: '600' }],
+                    },
+                    spacing: {
+                        'small': '16px',
+                        'medium': '32px',
+                        'large': '64px',
+                        'extra-large': '128px',
+                    },
+                    borderRadius: {
+                        'card': '8px',
+                    },
+                    boxShadow: {
+                        'card': '0 4px 8px rgba(0, 0, 0, 0.1)',
+                        'light': '0 2px 4px rgba(0, 0, 0, 0.1)',
+                        'medium': '0 5px 15px rgba(0, 0, 0, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- =================================================================
+         Estilos CSS personalizados para animaciones de scroll
+         ================================================================= -->
+    <style>
+        /* Estilos iniciales para los contenedores de animación.
+           Comienzan invisibles (opacity: 0) y ligeramente desplazados hacia abajo. */
+        .section-title-container, .section-content-container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Cuando una sección obtiene la clase 'is-visible' (añadida por JS),
+           sus hijos con estas clases se animan para volverse visibles. */
+        .is-visible .section-title-container {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.1s; /* El título aparece un poco antes. */
+        }
+        .is-visible .section-content-container {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.3s; /* El contenido aparece un poco después del título. */
+        }
+    </style>
+
+<!-- =================================================================
+     Import Map para dependencias de JavaScript
+     ================================================================= -->
+<!-- Esto permite usar importaciones de módulos ES6 directamente en el navegador
+     sin necesidad de un bundler como Webpack o Vite para las dependencias especificadas. -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+</head>
+<body class="bg-background-dark text-text-dark font-sans">
+<!-- El div 'root' es el punto de montaje para la aplicación de React. -->
+<div id="root"></div>
+<!-- El script principal de la aplicación, de tipo 'module' para usar importaciones ES6. -->
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
